@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAPPY CHIKITAM DAY</title>
+<meta name="claude:search" content="誕生日のお祝いメッセージを集める3Dクリスマスツリー。メッセージを書いて形と色を選ぶと、オーナメントになって透けるミントグリーンのツリーに飾られ、みんなの分が同じツリーに並ぶ。ドラッグで回し、飾ると、その瞬間にツリーがライトアップする。飾りをタップして読む。韓国のセンイル広告風のパステルピンクと水色のデザイン。寄せ書き、ゲストブック、メッセージボード。開くと「생일 축하해!」のロゴと短いオープニングが流れる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Black+Han+Sans&family=M+PLUS+1p:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* layout: K-pop birthday-ad board. Flat pastel panels, heavy black type and black pills, no outlines; the logo and the tree are the only loud objects. Single theme by choice. */
+:root{
+  color-scheme:light;
+  --bg:#ebe6fb; --panel:#ffffff; --ink:#17151c; --ink-soft:#5d5870;
+  --pink:#f47fbe; --pink-soft:#ffd3ea; --sky:#2f9bf0; --sky-soft:#cfe6fb; --line:#17151c; --field:#f2effc;
+  --display:"Unbounded","M PLUS 1p",system-ui,sans-serif;
+  --hangul:"Black Han Sans","M PLUS 1p",sans-serif;
+  --body:"M PLUS 1p","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --msg:"M PLUS 1p","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.6;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.38) 0 7px,transparent 7px 14px);-webkit-text-size-adjust:100%;font-synthesis-weight:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 8px;display:grid;gap:20px}
+@media (min-width:880px){.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:28px}.hero{grid-column:1/-1}.stage-col{position:sticky;top:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.intro{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;gap:10px;padding:54px 16px 26px;color:#fff;text-align:center;
+  background:radial-gradient(80% 50% at 50% 62%,rgba(255,140,210,.45),rgba(255,140,210,0) 70%),linear-gradient(#140f33,#3a2468);overflow:hidden}
+.intro-logo{display:grid;justify-items:center;gap:6px;transition:transform .8s cubic-bezier(.2,1.2,.3,1);animation:pop2 .7s cubic-bezier(.2,1.5,.4,1)}
+.intro-logo small{font-weight:900;font-size:13px;letter-spacing:.3em}
+.intro-logo em{font-style:normal;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;background:#fff;color:var(--ink);padding:3px 12px}
+.intro .logo{-webkit-text-stroke-color:#fff;font-size:clamp(50px,15vw,110px)}
+.intro[data-step="0"] .intro-logo{transform:translateY(24vh) scale(1.12)}
+.intro-tree{position:relative;width:100%;max-width:560px;transition:opacity .9s}
+.intro-tree #gl{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 78%,transparent 100%)}
+.intro[data-step="0"] .intro-tree,.intro[data-step="0"] .intro-cap{opacity:0}
+.intro-cap{margin:0;white-space:pre-line;min-height:2.6em;font-weight:900;font-size:clamp(18px,5.4vw,26px);line-height:1.3;text-wrap:balance}
+.intro-cap.in{animation:cap .5s cubic-bezier(.2,1.4,.4,1)}
+.intro[data-step="4"]{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:46px}
+.intro[data-step="4"] .intro-logo{transform:scale(.72);margin:-8px auto -6px}
+.intro[data-step="4"] .intro-tree{height:34vh;min-height:220px;margin:0 auto}
+.intro[data-step="4"] .intro-cap{min-height:0;margin:10px 0 0}
+.intro[data-step="4"] .skip{display:none}
+.intro .box{color:var(--ink);text-align:left;max-width:560px;margin:18px auto 0;animation:cap .5s cubic-bezier(.2,1.4,.4,1)}
+.skip{position:absolute;right:16px;top:14px;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer}
+.tw{position:absolute;color:#fff3b8;font-size:22px;animation:tw 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1.15) rotate(40deg);opacity:1}}
+@keyframes pop2{from{transform:scale(.3);opacity:0}}
+@keyframes cap{from{transform:translateY(14px) scale(.9);opacity:0}}
+</style>
+<div class="intro" id="intro" data-step="0" role="dialog" aria-label="オープニング">
+  <button class="skip" id="introSkip" type="button">スキップ</button>
+  <span class="tw" style="left:9%;top:16%" aria-hidden="true">✦</span><span class="tw" style="right:11%;top:24%;animation-delay:.5s;font-size:30px" aria-hidden="true">✦</span>
+  <span class="tw" style="left:16%;top:46%;animation-delay:.9s;font-size:16px" aria-hidden="true">✦</span><span class="tw" style="right:8%;top:58%;animation-delay:.3s" aria-hidden="true">✦</span>
+  <span class="tw" style="left:7%;bottom:20%;animation-delay:1.2s;font-size:28px" aria-hidden="true">✦</span><span class="tw" style="right:20%;bottom:13%;animation-delay:.7s;font-size:16px" aria-hidden="true">✦</span>
+  <div class="intro-logo"><span class="logo" lang="ko">생일 축하해!</span><em>HAPPY CHIKITAM DAY</em></div>
+  <div class="intro-tree" id="introTree"></div>
+  <p class="intro-cap" id="introCap" aria-live="polite"></p>
+</div>
+
+<div class="wrap">
+
+<style>
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,7vw,54px);line-height:.92;letter-spacing:-.03em;margin:0;text-transform:uppercase;text-wrap:balance}
+.hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.logo{display:inline-block;font-family:var(--hangul);font-weight:400;font-size:clamp(44px,13.5vw,92px);line-height:1;color:var(--pink);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--sky);transform:rotate(-3deg);white-space:nowrap}
+.logo-wrap{flex-basis:100%;padding:8px 6px 6px}
+.logo-wrap small{font-weight:900;font-size:12px;letter-spacing:.2em}
+.hbd{background:var(--ink);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:6px 14px;letter-spacing:.04em}
+.pin{position:relative;background:var(--sky-soft);font-family:var(--display);font-weight:500;font-size:15px;padding:5px 16px;border-left:3px solid var(--sky);border-right:3px solid var(--sky)}
+.pin::before,.pin::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--sky)}
+.pin::before{left:-7px;top:-9px}.pin::after{right:-7px;bottom:-9px}
+.lead{flex-basis:100%;margin:4px 0 0;max-width:34em;font-weight:500;font-size:14px;line-height:1.7}
+</style>
+<header class="hero">
+  <div class="logo-wrap"><span class="logo" lang="ko">생일 축하해!</span></div>
+  <h1>Happy<br>Chikitam Day</h1>
+  <div class="hero-tags">
+    <span class="hbd">(HBD)</span>
+    <span class="pin">Chikitam</span>
+  </div>
+  <p class="lead">お祝いのメッセージを書くと、オーナメントになってツリーに飾られます。みんなで一本のツリーをいっぱいにしてください。</p>
+</header>
+
+<style>
+.stage{position:relative;border-radius:28px;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% 100%,#fff 0,rgba(255,255,255,0) 60%),linear-gradient(#dcd3fa,#f4dff0);
+  height:clamp(400px,62vh,640px)}
+#gl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#gl:active{cursor:grabbing}
+.count{position:absolute;left:18px;top:16px;font-family:var(--display);font-weight:800;font-size:22px;line-height:1;pointer-events:none}
+.count small{display:block;font-family:var(--body);font-weight:700;font-size:11px;margin-top:4px;letter-spacing:.04em}
+.hint{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 12px;font-size:11px;font-weight:700;pointer-events:none}
+.status{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:700;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.status[hidden]{display:none}
+.card{position:absolute;left:14px;right:14px;bottom:14px;background:var(--panel);border-radius:20px;padding:16px 18px;box-shadow:0 14px 34px -14px rgba(20,15,51,.5);display:grid;gap:10px}
+.card[hidden]{display:none}
+.card-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.from{background:var(--ink);color:#fff;border-radius:99px;padding:3px 12px;font-weight:700;font-size:12px;max-width:70%;overflow-wrap:anywhere}
+.sample{background:var(--sky-soft);border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700}
+.card p{margin:0;font-family:var(--msg);font-size:16px;line-height:1.6;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap;max-height:7.5em;overflow:auto}
+.x{border:0;background:var(--field);border-radius:50%;width:32px;height:32px;font-weight:700;line-height:1;cursor:pointer;flex:none}
+.stage.night{background:radial-gradient(90% 60% at 50% 58%,rgba(255,150,215,.38),rgba(255,150,215,0) 70%),linear-gradient(#1a1440,#3b2468)}
+.stage.night .count{color:#fff}
+.remove{justify-self:start;border:0;background:none;padding:0;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink-soft)}
+</style>
+<div class="stage-col">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="メッセージのオーナメントが飾られた3Dのクリスマスツリー"></canvas>
+    <div class="count"><span id="countNum">(00)</span><small>ORNAMENTS</small></div>
+    <div class="hint">ドラッグで回す ・ 飾りをタップ</div>
+    <div class="status" id="status" role="status">ツリーを読み込んでいます</div>
+    <div class="card" id="card" hidden>
+      <div class="card-top">
+        <span class="from" id="cardFrom"></span>
+        <span class="sample" id="cardSample" hidden>サンプル</span>
+        <button class="x" id="cardClose" type="button" aria-label="閉じる">×</button>
+      </div>
+      <p id="cardText"></p>
+      <button class="remove" id="cardRemove" type="button" hidden>この飾りを外す</button>
+    </div>
+  </div>
+  <button class="go again" id="again" type="button">メッセージをもう1つ飾る</button>
+</div>
+
+<div class="side">
+<style>
+.side{display:grid;gap:18px;min-width:0}
+.again{display:block;width:100%;margin-top:14px;font-size:14px}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,15,51,.74);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:44px 16px 26px}
+.sheet[hidden]{display:none}
+.sheet-in{position:relative;max-width:560px;margin:0 auto}
+.sheet .x{position:absolute;right:16px;top:18px;z-index:1}
+.peek{justify-self:center;border:0;background:none;padding:6px;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--ink-soft)}
+.peek{display:none}
+.intro .peek{display:block}
+.box{background:var(--panel);border-radius:24px;padding:24px 20px}
+.box h2{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.3;margin:0;padding-right:40px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.box h2 span[lang]{font-family:var(--hangul);font-weight:400;font-size:16px;color:var(--pink)}
+form{display:grid;gap:20px;margin-top:18px}
+label.f,fieldset{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.lab,legend{font-weight:700;font-size:13px;line-height:1.4;padding:0}
+legend{margin-bottom:8px}
+.lab em{font-style:normal;font-weight:500;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;float:right}
+input[type=text],textarea{display:block;width:100%;border:0;border-radius:14px;padding:13px 14px;background:var(--field);font-size:16px;font-weight:500;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#a9a3bd}
+textarea{resize:none;min-height:96px;font-family:var(--msg)}
+.opts{display:grid;gap:8px}
+.shapes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.colors{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 0;justify-items:center;padding:4px 0}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{cursor:pointer;display:block;position:relative}
+.shape span{display:grid;place-items:center;gap:4px;white-space:nowrap;padding:11px 0 9px;border-radius:14px;background:var(--field);font-size:11px;line-height:1.2;font-weight:700}
+.shape svg{width:28px;height:28px;fill:var(--ink)}
+.shape input:checked+span{background:var(--pink-soft);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sw span{display:block;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(23,21,28,.14)}
+.sw input:checked+span{box-shadow:inset 0 0 0 1px rgba(23,21,28,.14),0 0 0 3px #fff,0 0 0 5.5px var(--ink)}
+.opts input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.go{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:16px 20px;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.2;cursor:pointer;transition:transform .12s}
+.go:active{transform:scale(.97)}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.note{margin:0;font-size:12px;line-height:1.6;font-weight:500;color:var(--ink-soft);text-align:center}
+.note.err{color:#c21f6b}
+</style>
+<section class="box" id="formBox">
+  <h2>メッセージを飾る <span lang="ko">메시지를 남겨줘</span></h2>
+  <form id="form" autocomplete="off">
+    <label class="f" for="fName"><span class="lab">なまえ</span>
+      <input type="text" id="fName" maxlength="16" placeholder="ニックネームでOK" required></label>
+    <label class="f" for="fText"><span class="lab">メッセージ <em id="left">0 / 80</em></span>
+      <textarea id="fText" maxlength="80" placeholder="お誕生日おめでとう！" required></textarea></label>
+    <fieldset><legend>かたち</legend>
+      <div class="opts shapes">
+        <label class="shape"><input type="radio" name="shape" id="sBall" value="ball" checked><span><svg viewBox="0 0 30 30"><rect x="12" y="2" width="6" height="5" rx="1"/><circle cx="15" cy="18" r="10"/></svg>ボール</span></label>
+        <label class="shape"><input type="radio" name="shape" id="sHeart" value="heart"><span><svg viewBox="0 0 30 30"><path d="M15 27C4 19 2 13 2 9.5A6.5 6.5 0 0 1 15 7a6.5 6.5 0 0 1 13 2.5C28 13 26 19 15 27z"/></svg>ハート</span></label>
+        <label class="shape"><input type="radio" name="shape" id="sStar" value="star"><span><svg viewBox="0 0 30 30"><path d="M15 2l3.7 8.3 9 .9-6.8 6 2 8.8L15 21.4 7.1 26l2-8.8-6.8-6 9-.9z"/></svg>スター</span></label>
+        <label class="shape"><input type="radio" name="shape" id="sCharm" value="charm"><span><svg viewBox="0 0 30 30"><circle cx="15" cy="4" r="2.5" fill="none" stroke="#17151c" stroke-width="2"/><rect x="6" y="7" width="18" height="21" rx="6"/><rect x="9.5" y="10.5" width="11" height="8" rx="1.5" fill="#fff"/></svg>キーリング</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_bear" value="bear"><span><svg viewBox="0 0 30 30"><circle cx="7" cy="7.5" r="4.5"/><circle cx="23" cy="7.5" r="4.5"/><ellipse cx="15" cy="18.5" rx="13.5" ry="9.5"/></svg>ちい</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_cake" value="cake"><span><svg viewBox="0 0 30 30"><rect x="14" y="2" width="2" height="7"/><rect x="5" y="10" width="20" height="6" rx="2"/><rect x="6" y="17" width="18" height="10" rx="1"/></svg>ケーキ</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_note" value="note"><span><svg viewBox="0 0 30 30"><ellipse cx="10" cy="23" rx="6" ry="4.5"/><rect x="14" y="4" width="2.5" height="19"/><path d="M16 4l9 4v6l-9-4z"/></svg>おんぷ</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_cane" value="cane"><span><svg viewBox="0 0 30 30"><path d="M19 27V11a5 5 0 0 0-10 0" fill="none" stroke="#17151c" stroke-width="5" stroke-linecap="round"/></svg>キャンディ</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_gift" value="gift"><span><svg viewBox="0 0 30 30"><circle cx="11" cy="6" r="3.5"/><circle cx="19" cy="6" r="3.5"/><rect x="4" y="10" width="22" height="17" rx="2"/><rect x="13.5" y="10" width="3" height="17" fill="#fff"/></svg>プレゼント</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_bell" value="bell"><span><svg viewBox="0 0 30 30"><path d="M15 3c6 0 8 5 8 11v5l3 4H4l3-4v-5c0-6 2-11 8-11z"/><circle cx="15" cy="26" r="2.5"/></svg>ベル</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_snowman" value="snowman"><span><svg viewBox="0 0 30 30"><circle cx="15" cy="9" r="6"/><circle cx="15" cy="21" r="8"/></svg>ゆきだるま</span></label>
+        <label class="shape"><input type="radio" name="shape" id="s_sushi" value="sushi"><span><svg viewBox="0 0 30 30"><rect x="4" y="15" width="22" height="10" rx="5" fill="none" stroke="#17151c" stroke-width="2.5"/><path d="M2 15.5C3 8 27 8 28 15.5c0 2.2-26 2.2-26 0z"/></svg>おすし</span></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>いろ</legend>
+      <div class="opts colors">
+        <label class="sw"><input type="radio" name="color" id="c_pink" value="pink" checked><span style="background:#ff8fc7" title="ピンク"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_rose" value="rose"><span style="background:#ff4f9a" title="ローズ"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_cherry" value="cherry"><span style="background:#e8334f" title="チェリー"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_peach" value="peach"><span style="background:#ffb08a" title="ピーチ"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_lemon" value="lemon"><span style="background:#ffe066" title="レモン"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_mint" value="mint"><span style="background:#7fe3c0" title="ミント"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_sky" value="sky"><span style="background:#3aa0ff" title="スカイ"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_cobalt" value="cobalt"><span style="background:#3557e0" title="コバルト"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_lilac" value="lilac"><span style="background:#b79bff" title="ライラック"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_grape" value="grape"><span style="background:#8a4fd6" title="グレープ"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_milk" value="milk"><span style="background:#ffffff" title="ミルク"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_silver" value="silver"><span style="background:#cfd3df" title="シルバー"></span></label>
+        <label class="sw"><input type="radio" name="color" id="c_ink" value="ink"><span style="background:#1b1920" title="ブラック"></span></label>
+      </div>
+    </fieldset>
+    <button class="go" id="go" type="submit">ツリーに飾る</button>
+    <button class="peek" id="peek" type="button">書かずにツリーを見る</button>
+    <p class="note" id="formNote">ひとり20個まで飾れます。名前とメッセージは、このページを開ける全員に見えます。</p>
+  </form>
+</section>
+
+<style>
+.list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.list button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start;border:0;border-radius:14px;background:var(--field);padding:12px 14px;cursor:pointer}
+.list button:hover{background:#ebe6fb}
+.dot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(23,21,28,.14);margin-top:4px}
+.list b{font-weight:700;font-size:12px;line-height:1.6;color:var(--ink-soft);overflow-wrap:anywhere}
+.list p{grid-column:2;margin:0;font-family:var(--msg);font-size:15px;line-height:1.6;font-weight:700;overflow-wrap:anywhere}
+.empty{margin:14px 0 0;font-size:13px;font-weight:500;color:var(--ink-soft)}
+</style>
+<section class="box" id="listBox">
+  <h2>みんなのメッセージ <span id="listCount">(00)</span></h2>
+  <ul class="list" id="list"></ul>
+  <p class="empty" id="empty">まだ本物のメッセージはありません。ツリーの3つはサンプルです。</p>
+</section>
+</div>
+</div>
+
+<style>
+.strip{margin-top:32px;background:var(--ink);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-family:var(--display);font-weight:500;font-size:12px;letter-spacing:.06em}
+.strip span[lang]{font-family:var(--hangul);font-size:14px;letter-spacing:0;color:var(--pink-soft)}
+</style>
+<div class="sheet" id="sheet" hidden><div class="sheet-in" id="sheetIn" role="dialog" aria-label="メッセージを飾る"><button class="x" id="sheetClose" type="button" aria-label="閉じる">×</button></div></div>
+<footer class="strip"><span>***</span><span>LOVE FROM EVERYONE</span><span lang="ko">메리 크리스마스</span><span>MERRY CHRISTMAS</span><span>***</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* Firebase の設定（コンソールの「ウェブアプリを追加」で表示される値を貼る） */
+var FIREBASE_CONFIG={apiKey:"AIzaSyD3yKxOhTTSIcKPy487O8jwMdeKRcgxE_k",authDomain:"happy-chikitam-day.firebaseapp.com",projectId:"happy-chikitam-day",appId:"1:685595837413:web:12208db919e7da8586e50c"};
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var COLORS={pink:"#ff8fc7",rose:"#ff4f9a",cherry:"#e8334f",peach:"#ffb08a",lemon:"#ffe066",mint:"#7fe3c0",sky:"#3aa0ff",cobalt:"#3557e0",lilac:"#b79bff",grape:"#8a4fd6",milk:"#ffffff",silver:"#cfd3df",ink:"#1b1920"};
+var DARK={cherry:1,cobalt:1,grape:1,ink:1,rose:1};
+var LEVELS=["イルミネーション点灯","トップスターが輝く","パールガーランド","プレゼント","ナイトライトアップ","リボン","きらめきリング","レインボーライト"];
+var SHAPES=["ball","heart","star","charm","bear","cake","note","cane","gift","bell","snowman","sushi","bow","snow"];
+var PICK=SHAPES.slice(0,12);
+var MAX_PER=20, MAX_TEXT=80, MAX_NAME=16;
+var SAMPLES=[
+  {key:"s1",name:"Claude",text:"チキタムさん、お誕生日おめでとう。すてきな一年になりますように。",shape:"heart",color:"pink",at:1,sample:true},
+  {key:"s2",name:"サンプル",text:"ここに、みんなのメッセージが並びます。",shape:"charm",color:"sky",at:2,sample:true},
+  {key:"s3",name:"サンプル",text:"飾りをタップすると読めます。",shape:"star",color:"lilac",at:3,sample:true}
+];
+
+/* ---------- state ---------- */
+var docs=new Map();          // uid -> {name, items[]}
+var db=null,user=null,uid=null,isOwner=false,mode="loading"; // loading | live | local
+var entries=[];              // flattened, sorted
+var selected=null, loadedOnce=false, busy=false, introOn=false, introTimer=0, lit=false, ceremonyOn=false;
+
+function clip(s,n){return (typeof s==="string"?s:"").replace(/\s+$/,"").slice(0,n)}
+function cleanDoc(d){
+  if(!d||typeof d!=="object")return null;
+  var items=Array.isArray(d.items)?d.items:[];
+  var out=[];
+  for(var i=0;i<items.length&&out.length<MAX_PER;i++){
+    var it=items[i]; if(!it||typeof it!=="object")continue;
+    var text=clip(it.text,MAX_TEXT); if(!text)continue;
+    out.push({id:clip(String(it.id||i),40),text:text,
+      shape:SHAPES.indexOf(it.shape)>=0?it.shape:"ball",
+      color:COLORS[it.color]?it.color:"pink",
+      at:typeof it.at==="number"&&isFinite(it.at)?it.at:0});
+  }
+  return {name:clip(d.name,MAX_NAME)||"ななし",items:out};
+}
+function flatten(){
+  var list=[];
+  docs.forEach(function(d,id){
+    d.items.forEach(function(it){
+      list.push({key:id+":"+it.id,uid:id,itemId:it.id,name:d.name,text:it.text,shape:it.shape,color:it.color,at:it.at});
+    });
+  });
+  list.sort(function(a,b){return a.at-b.at||(a.key<b.key?-1:1)});
+  return list.length?list:SAMPLES.slice();
+}
+function myId(){return mode==="live"&&uid?uid:"local"}
+function myDoc(){return docs.get(myId())||{name:"",items:[]}}
+
+/* ---------- UI ---------- */
+function pad(n){return "("+(n<10?"0":"")+n+")"}
+function refresh(){
+  entries=flatten();
+  var real=entries.filter(function(e){return !e.sample});
+  $("countNum").textContent=pad(real.length);
+  $("listCount").textContent=pad(real.length);
+  $("empty").hidden=real.length>0;
+  var ul=$("list"); ul.textContent="";
+  real.slice().reverse().forEach(function(e){
+    var li=document.createElement("li"),b=document.createElement("button");
+    b.type="button";
+    var dot=document.createElement("span");dot.className="dot";dot.style.background=COLORS[e.color];
+    var n=document.createElement("b");n.textContent=e.name;
+    var p=document.createElement("p");p.textContent=e.text;
+    b.append(dot,n,p);
+    b.addEventListener("click",function(){select(e.key,true)});
+    li.appendChild(b);ul.appendChild(li);
+  });
+  var mine=myDoc().items.length, left=MAX_PER-mine;
+  $("go").disabled=busy||left<=0;
+  $("go").textContent=left<=0?"20個ぜんぶ飾りました":"ツリーに飾る";
+  if(selected&&!entries.some(function(e){return e.key===selected}))closeCard();
+  else if(selected)showCard();
+  if(window.__tree&&!introOn)window.__tree.sync(entries,loadedOnce);
+  if(window.__tree&&!introOn&&!ceremonyOn)window.__tree.setLevel(lit?8:4,false);
+  $("stage").classList.toggle("night",lit||ceremonyOn);
+}
+function setStatus(t){var s=$("status");if(t){s.textContent=t;s.hidden=false}else s.hidden=true}
+function note(t,err){var n=$("formNote");n.textContent=t;n.className="note"+(err?" err":"")}
+function showCard(){
+  var e=entries.find(function(x){return x.key===selected});if(!e)return;
+  $("cardFrom").textContent="from. "+e.name;
+  $("cardText").textContent=e.text;
+  $("cardSample").hidden=!e.sample;
+  $("cardRemove").hidden=e.sample||!(e.uid===myId()||(isOwner&&mode==="live"));
+  $("card").hidden=false;
+}
+function select(key,scroll){
+  selected=key;showCard();
+  if(window.__tree)window.__tree.focus(key);
+  if(scroll)$("stage").scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"});
+}
+function closeCard(){selected=null;$("card").hidden=true;if(window.__tree)window.__tree.focus(null)}
+$("cardClose").addEventListener("click",closeCard);
+$("fText").addEventListener("input",function(){$("left").textContent=this.value.length+" / "+MAX_TEXT});
+
+/* ---------- writes ---------- */
+function saveDoc(id,d){
+  if(mode!=="live"){ if(d.items.length)docs.set(id,d);else docs.delete(id); refresh(); return Promise.resolve(); }
+  var ref=db.doc("ornaments/"+id);
+  return d.items.length?ref.set({name:d.name,items:d.items,updatedAt:Date.now()}):ref.delete();
+}
+function writeError(e){
+  var c=e&&e.code;
+  if(c==="permission-denied")note("飾れませんでした。ページを開き直してから、もう一度押してください。",true);
+  else if(c==="resource-exhausted")note("ツリーがいっぱいで、これ以上飾れません。",true);
+  else note("うまく飾れませんでした。少し待ってからもう一度押してください。",true);
+}
+$("form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(busy)return;
+  var name=clip($("fName").value.trim(),MAX_NAME),text=clip($("fText").value.trim(),MAX_TEXT);
+  if(!name||!text){note("名前とメッセージを入れてください。",true);return}
+  if(mode==="loading"){note("ツリーを読み込み中です。数秒後にもう一度押してください。",true);return}
+  var cur=myDoc(); if(cur.items.length>=MAX_PER)return;
+  var item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:text,
+    shape:document.querySelector("input[name=shape]:checked").value,
+    color:document.querySelector("input[name=color]:checked").value,at:Date.now()};
+  var id=myId(),next={name:name,items:cur.items.concat([item])};
+  busy=true;refresh();
+  saveDoc(id,next).then(function(){
+    $("fText").value="";$("left").textContent="0 / "+MAX_TEXT;
+    note(mode==="live"?"飾りました。ありがとう！ あと"+(MAX_PER-next.items.length)+"個飾れます。":"飾りました（この画面だけの表示で、保存はされません）。");
+    ceremony(id+":"+item.id);
+  },writeError).then(function(){busy=false;refresh()});
+});
+$("cardRemove").addEventListener("click",function(){
+  var e=entries.find(function(x){return x.key===selected});if(!e||busy)return;
+  var d=docs.get(e.uid);if(!d)return;
+  var next={name:d.name,items:d.items.filter(function(it){return it.id!==e.itemId})};
+  busy=true;closeCard();
+  saveDoc(e.uid,next).then(function(){note("飾りを外しました。")},writeError).then(function(){busy=false;refresh()});
+});
+
+/* ---------- data connection ---------- */
+function goLocal(msg){mode="local";loadedOnce=true;setStatus(msg);refresh()}
+function connect(){
+  var F=window.firebase,cfg=window.FIREBASE_CONFIG;
+  if(!F||!cfg||!cfg.projectId){goLocal("プレビュー表示です。ここで飾っても保存されません");return}
+  try{if(!F.apps.length)F.initializeApp(cfg);db=F.firestore()}catch(e){goLocal("ツリーのデータに接続できません。ここで飾っても保存されません");return}
+  var slow=setTimeout(function(){setStatus("まだ読み込めていません。通信環境を確認してください")},10000);
+  F.auth().signInAnonymously().then(function(cred){
+    return [cred&&cred.user?cred.user.uid:null,false];
+  },function(){return [null,false]}).then(function(v){
+      uid=v[0]||null;isOwner=!!v[1];
+      db.collection("ornaments").limit(500).onSnapshot(function(snap){
+        var m=new Map();
+        snap.docs.forEach(function(d){var c=cleanDoc(d.data());if(c&&c.items.length)m.set(d.id,c)});
+        docs=m;
+        if(!snap.metadata.fromCache||!loadedOnce){clearTimeout(slow)}
+        if(mode==="loading"){mode=uid?"live":"local";
+          setStatus(uid?"":"いまは見るだけになります。開き直すと飾れることがあります");}
+        else if(!snap.metadata.fromCache&&uid)setStatus("");
+        refresh();loadedOnce=true;
+      },function(){
+        clearTimeout(slow);
+        if(mode==="loading")goLocal("ツリーのデータに接続できません。ここで飾っても保存されません");
+        else setStatus("接続が切れました。開き直すと最新になります");
+      });
+  });
+}
+
+/* ---------- 3D tree ---------- */
+function buildTree(){
+  if(!window.THREE)return null;
+  var T=THREE,canvas=$("gl"),stage=$("stage"),renderer;
+  try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){return null}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  var scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,60);
+  var hemi=new T.HemisphereLight(0xffffff,0xd6c6ff,.9);scene.add(hemi);
+  var sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(4,8,7);scene.add(sun);
+  var rim=new T.PointLight(0x7fc4ff,.55,30);rim.position.set(-6,4,-4);scene.add(rim);
+  var glow=new T.PointLight(0xffd0ea,.35,20);glow.position.set(3,1,5);scene.add(glow);
+
+  var tree=new T.Group();scene.add(tree);
+  var TIERS=[{yb:.7,yt:2.15,rb:2.0,rt:.85},{yb:1.75,yt:3.0,rb:1.58,rt:.62},{yb:2.65,yt:3.75,rb:1.18,rt:.4},{yb:3.4,yt:4.45,rb:.8,rt:.02}];
+  var MINT=0x55c398,designs={},design="d";
+  function tierLoop(g,fn){TIERS.forEach(function(t,i){var m=fn(t,i);if(m){m.position.y=(t.yb+t.yt)/2;g.add(m)}})}
+  function ringAt(g,t,tube,mat,dr){var r=new T.Mesh(new T.TorusGeometry(t.rb+(dr||0),tube,14,64),mat);r.rotation.x=Math.PI/2;r.position.y=t.yb+.02;g.add(r)}
+  // D: clear acrylic with a pearl core and thin silver rings
+  (function(){var g=designs.d=new T.Group(),shell=new T.MeshPhongMaterial({color:0x7fe0bd,transparent:true,opacity:.5,shininess:140,specular:0xffffff,depthWrite:false}),
+      pearl=new T.MeshStandardMaterial({color:0xeafff6,roughness:.35}),ringM=new T.MeshStandardMaterial({color:0xdfe1ea,roughness:.3,metalness:.35});
+    tierLoop(g,function(t){var c=new T.Mesh(new T.CylinderGeometry(t.rt*.5,t.rb*.5,t.yt-t.yb,32,1),pearl);c.position.y=(t.yb+t.yt)/2;g.add(c);
+      ringAt(g,t,.03,ringM,0);var m=new T.Mesh(new T.CylinderGeometry(t.rt,t.rb,t.yt-t.yb,56,1),shell);m.renderOrder=2;return m})})();
+  Object.keys(designs).forEach(function(k){designs[k].visible=k===design;tree.add(designs[k])});
+  function setDesign(k){if(!designs[k])return;design=k;Object.keys(designs).forEach(function(n){designs[n].visible=n===k})}
+  var dark=new T.MeshStandardMaterial({color:0x1b1920,roughness:.5});
+  var trunk=new T.Mesh(new T.CylinderGeometry(.26,.3,.8,24),dark);trunk.position.y=.4;tree.add(trunk);
+  var base=new T.Mesh(new T.CylinderGeometry(1.5,1.6,.16,56),new T.MeshStandardMaterial({color:0xffffff,roughness:.4}));
+  base.position.y=.02;tree.add(base);
+  var band=new T.Mesh(new T.TorusGeometry(1.6,.05,10,64),new T.MeshStandardMaterial({color:0x2f9bf0,roughness:.35}));
+  band.rotation.x=Math.PI/2;band.position.y=-.04;tree.add(band);
+  // soft ground shadow
+  var sc=document.createElement("canvas");sc.width=sc.height=128;var sg=sc.getContext("2d");
+  var gr=sg.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,"rgba(60,40,110,.38)");gr.addColorStop(1,"rgba(60,40,110,0)");
+  sg.fillStyle=gr;sg.fillRect(0,0,128,128);
+  var shadow=new T.Mesh(new T.PlaneGeometry(7,7),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=-.07;scene.add(shadow);
+
+  function starShape(R,r){var s=new T.Shape();for(var i=0;i<10;i++){var a=i*Math.PI/5+Math.PI/2,q=i%2?r:R;
+    if(i)s.lineTo(Math.cos(a)*q,Math.sin(a)*q);else s.moveTo(Math.cos(a)*q,Math.sin(a)*q)}s.closePath();return s}
+  function heartShape(k){var s=new T.Shape();for(var i=0;i<=40;i++){var t=i/40*Math.PI*2;
+    var x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    if(i)s.lineTo(x*k,y*k);else s.moveTo(x*k,y*k)}return s}
+  function rrect(w,h,r){var s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+    s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+    s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+  function extrude(shape,d,b){var g=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:20});g.center();return g}
+  var GEO={ball:new T.SphereGeometry(.24,32,24),heart:extrude(heartShape(.0145),.1,.06),star:extrude(starShape(.25,.12),.09,.055),
+    charm:extrude(rrect(.36,.46,.11),.1,.04),cap:new T.CylinderGeometry(.06,.07,.07,16),ring:new T.TorusGeometry(.05,.014,8,20),
+    screen:new T.PlaneGeometry(.26,.2),us:new T.SphereGeometry(1,20,14),uc:new T.CylinderGeometry(1,1,1,20),ub:new T.BoxGeometry(1,1,1),bell:new T.CylinderGeometry(.07,.2,.26,24),bellRim:new T.TorusGeometry(.2,.026,10,32),scarf:new T.TorusGeometry(.1,.036,10,24),caneArc:new T.TorusGeometry(.09,.04,10,14,Math.PI/2),nose:new T.ConeGeometry(.028,.1,10),btn:new T.SphereGeometry(.026,10,8)};
+  var silver=new T.MeshStandardMaterial({color:0xdfe1ea,roughness:.3,metalness:.35});
+  var MATS={};Object.keys(COLORS).forEach(function(k){MATS[k]=new T.MeshStandardMaterial({color:COLORS[k],roughness:.22,metalness:.05})});
+
+  var top=new T.Mesh(extrude(starShape(.42,.2),.12,.07),new T.MeshStandardMaterial({color:0xffffff,roughness:.25,emissive:0x8fc8ff,emissiveIntensity:.35}));
+  top.position.y=4.85;tree.add(top);
+
+  /* ---- milestone decorations: one group per level, revealed every 3 messages ---- */
+  var level=0,flash=0,decor=[];
+  function addDecor(){var g=new T.Group();g.visible=false;g.scale.setScalar(.001);tree.add(g);decor.push({g:g,s:0});return g}
+  function radiusAt(y){var r=0;TIERS.forEach(function(t){if(y>=t.yb&&y<=t.yt){var f=(y-t.yb)/(t.yt-t.yb);r=Math.max(r,t.rb+f*(t.rt-t.rb))}});return r}
+  var gc=document.createElement("canvas");gc.width=gc.height=128;var gg=gc.getContext("2d");
+  var g2=gg.createRadialGradient(64,64,0,64,64,64);g2.addColorStop(0,"rgba(255,255,255,1)");g2.addColorStop(.35,"rgba(255,255,255,.45)");g2.addColorStop(1,"rgba(255,255,255,0)");
+  gg.fillStyle=g2;gg.fillRect(0,0,128,128);var glowTex=new T.CanvasTexture(gc);
+  function glowSprite(color,size,op){var sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:color,blending:T.AdditiveBlending,transparent:true,opacity:op,depthWrite:false}));sp.scale.setScalar(size);return sp}
+  // Lv1 fairy lights
+  var dLights=addDecor(),bulbBase=[0xfff3b8,0xffc2e2,0xbfe3ff,0xffffff].map(function(c){return new T.Color(c)});
+  var bulbMats=bulbBase.map(function(c){return new T.MeshBasicMaterial({color:c})}),bulbGeo=new T.SphereGeometry(.055,10,8);
+  for(var k=0;k<66;k++){var u=k/65,by=.86+u*3.35,ba=u*Math.PI*2*5.5,br=radiusAt(by)+.1;
+    var bm=new T.Mesh(bulbGeo,bulbMats[k%4]);bm.position.set(Math.sin(ba)*br,by,Math.cos(ba)*br);dLights.add(bm)}
+  // Lv2 star glow
+  var dStar=addDecor(),starGlow=glowSprite(0xbfe3ff,2.2,.9);starGlow.position.y=4.85;dStar.add(starGlow);
+  // Lv3 pearl garland
+  var dPearl=addDecor(),PN=120,pearls=new T.InstancedMesh(new T.SphereGeometry(.05,10,8),new T.MeshStandardMaterial({color:0xffffff,roughness:.15,metalness:.2}),PN),pm=new T.Matrix4();
+  for(k=0;k<PN;k++){u=k/(PN-1);by=1.0+u*3.1;ba=-u*Math.PI*2*4.5+1;br=radiusAt(by)+.06;pm.makeTranslation(Math.sin(ba)*br,by+Math.sin(u*Math.PI*18)*.06,Math.cos(ba)*br);pearls.setMatrixAt(k,pm)}
+  dPearl.add(pearls);
+  // Lv4 gifts
+  var dGift=addDecor(),giftCols=["pink","sky","lemon","lilac","mint"];
+  giftCols.forEach(function(c,i){var sz=.34+(i%3)*.07,a=i*1.26+.4,gp=new T.Group();
+    gp.add(new T.Mesh(new T.BoxGeometry(sz,sz,sz),MATS[c]));
+    gp.add(new T.Mesh(new T.BoxGeometry(sz*1.03,sz*1.03,sz*.2),MATS.milk));
+    gp.add(new T.Mesh(new T.BoxGeometry(sz*.2,sz*1.03,sz*1.03),MATS.milk));
+    var kn=new T.Mesh(new T.SphereGeometry(sz*.17,10,8),MATS.milk);kn.position.y=sz*.55;gp.add(kn);
+    gp.position.set(Math.sin(a)*1.12,.1+sz/2,Math.cos(a)*1.12);gp.rotation.y=a+.5;dGift.add(gp)});
+  // Lv5 night light-up
+  var dNight=addDecor(),halo=glowSprite(0xff9fd6,6.5,.42);halo.position.set(0,2.6,-.5);dNight.add(halo);
+  // Lv6 bows
+  var dBow=addDecor(),loopGeo=new T.SphereGeometry(.13,14,10);
+  [0,1,2].forEach(function(ti){var t=TIERS[ti];for(var j=0;j<3;j++){var a=j*2.094+ti*.9+.2,bw=new T.Group();
+    [-1,1].forEach(function(sx){var l=new T.Mesh(loopGeo,MATS.sky);l.scale.set(1,.62,.4);l.position.x=sx*.12;l.rotation.z=sx*.35;bw.add(l)});
+    var kn=new T.Mesh(new T.SphereGeometry(.06,10,8),MATS.milk);bw.add(kn);
+    bw.position.set(Math.sin(a)*(t.rb+.13),t.yb+.03,Math.cos(a)*(t.rb+.13));bw.rotation.y=a;dBow.add(bw)}});
+  // Lv7 sparkle ring
+  var dRing=addDecor(),RN=70,rp=new Float32Array(RN*3);
+  for(k=0;k<RN;k++){var ra=k/RN*Math.PI*2,rr=2.55+Math.sin(k*3.1)*.18;rp[k*3]=Math.sin(ra)*rr;rp[k*3+1]=Math.sin(k*1.7)*.16;rp[k*3+2]=Math.cos(ra)*rr}
+  var rgeo=new T.BufferGeometry();rgeo.setAttribute("position",new T.BufferAttribute(rp,3));
+  var ring1=new T.Points(rgeo,new T.PointsMaterial({map:glowTex,color:0xfff0b0,size:.3,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
+  ring1.position.y=2.2;ring1.rotation.x=.28;dRing.add(ring1);
+  var ring2=ring1.clone();ring2.position.y=3.3;ring2.rotation.x=-.22;ring2.scale.setScalar(.62);dRing.add(ring2);
+  // Lv8 rainbow lights (colour change only)
+  addDecor();
+  // confetti burst on level-up
+  var CN=160,cp=new Float32Array(CN*3),cc=new Float32Array(CN*3),cv=new Float32Array(CN*3),cLife=0,pal=Object.keys(COLORS).map(function(k){return new T.Color(COLORS[k])});
+  for(k=0;k<CN;k++){var pc=pal[k%pal.length];cc[k*3]=pc.r;cc[k*3+1]=pc.g;cc[k*3+2]=pc.b}
+  var cgeo=new T.BufferGeometry();cgeo.setAttribute("position",new T.BufferAttribute(cp,3));cgeo.setAttribute("color",new T.BufferAttribute(cc,3));
+  var confetti=new T.Points(cgeo,new T.PointsMaterial({size:.14,vertexColors:true,transparent:true,depthWrite:false}));confetti.visible=false;scene.add(confetti);
+  function burst(){for(var i=0;i<CN;i++){var a=Math.random()*6.283,sp=1.2+Math.random()*3.2;cp[i*3]=0;cp[i*3+1]=4.7;cp[i*3+2]=0;
+    cv[i*3]=Math.sin(a)*sp;cv[i*3+1]=1.5+Math.random()*3.5;cv[i*3+2]=Math.cos(a)*sp}cLife=2600;confetti.visible=true}
+  function setLevel(l,celebrate){level=l;if(celebrate&&!REDUCED){burst();flash=1}}
+  var tmpCol=new T.Color();
+
+  function nameTexture(name,color){
+    var c=document.createElement("canvas");c.width=208;c.height=160;var g=c.getContext("2d");
+    g.fillStyle=color==="milk"?"#ffd3ea":COLORS[color];g.fillRect(0,0,208,160);
+    g.fillStyle=DARK[color]?"#ffffff":"#17151c";g.textAlign="center";g.textBaseline="middle";
+    var size=54;g.font="900 "+size+"px sans-serif";
+    while(size>18&&g.measureText(name).width>188){size-=4;g.font="900 "+size+"px sans-serif"}
+    g.fillText(name,104,84);
+    return new T.CanvasTexture(c);
+  }
+  function build(e,inner){
+    var m=MATS[e.color],alt=MATS[e.color==="milk"?"rose":"milk"],i,j,a,o;
+    function add(geo,mat,sx,sy,sz,x,y,z){var me=new T.Mesh(geo,mat);me.scale.set(sx,sy,sz);me.position.set(x,y,z);inner.add(me);return me}
+    switch(e.shape){
+    case "bear":
+      add(GEO.us,m,.21,.19,.19,0,0,0);
+      [-1,1].forEach(function(sx){add(GEO.us,m,.078,.078,.06,sx*.15,.15,0)});return .2;
+    case "sushi":
+      inner.rotation.x=.4;
+      add(GEO.us,MATS.milk,.19,.085,.11,0,-.045,0);
+      add(GEO.us,e.color==="milk"?MATS.peach:m,.215,.055,.125,0,.035,0);
+      for(i=-1;i<=1;i++)add(GEO.ub,alt,.012,.02,.2,i*.1,.085-Math.abs(i)*.012,0).rotation.y=.5;
+      return .13;
+    case "bow":
+      [-1,1].forEach(function(sx){add(GEO.us,m,.17,.11,.07,sx*.15,.02,0).rotation.z=sx*.35;add(GEO.ub,m,.07,.2,.03,sx*.07,-.16,0).rotation.z=sx*.35});
+      add(GEO.us,alt,.065,.065,.065,0,.02,.02);return .12;
+    case "snow":
+      for(i=0;i<3;i++){a=i*Math.PI/3;add(GEO.uc,m,.028,.5,.028,0,0,0).rotation.z=a;
+        for(j=-1;j<=1;j+=2){add(GEO.us,m,.05,.05,.05,-Math.sin(a)*.25*j,Math.cos(a)*.25*j,0);add(GEO.us,alt,.032,.032,.032,-Math.sin(a)*.14*j,Math.cos(a)*.14*j,.02)}}
+      add(GEO.us,alt,.06,.06,.06,0,0,0);return .29;
+    case "cake":
+      add(GEO.uc,MATS.milk,.2,.17,.2,0,-.08,0);add(GEO.uc,e.color==="milk"?alt:m,.212,.05,.212,0,.03,0);
+      for(i=0;i<6;i++)add(GEO.us,MATS[e.color==="cherry"?"milk":"cherry"],.032,.032,.032,Math.sin(i*1.047)*.15,.075,Math.cos(i*1.047)*.15);
+      add(GEO.uc,MATS.lemon,.018,.12,.018,0,.12,0);add(GEO.us,MATS.peach,.03,.042,.03,0,.21,0);return .25;
+    case "note":
+      add(GEO.us,m,.12,.085,.08,-.1,-.17,0).rotation.z=.35;add(GEO.uc,m,.02,.4,.02,0,.02,0);
+      add(GEO.ub,m,.16,.07,.035,.07,.17,0).rotation.z=-.5;return .22;
+    case "cane":
+      for(i=0;i<4;i++)add(GEO.uc,i%2?alt:m,.04,.085,.04,.09,-.2+i*.085,0);
+      add(GEO.caneArc,alt,1,1,1,0,.1,0);add(GEO.caneArc,m,1,1,1,0,.1,0).rotation.z=Math.PI/2;
+      add(GEO.us,m,.04,.04,.04,-.09,.1,0);return .23;
+    case "gift":
+      add(GEO.ub,m,.34,.34,.34,0,0,0);add(GEO.ub,alt,.35,.35,.07,0,0,0);add(GEO.ub,alt,.07,.35,.35,0,0,0);
+      [-1,1].forEach(function(sx){add(GEO.us,alt,.07,.045,.04,sx*.07,.2,0).rotation.z=sx*.4});return .23;
+    case "bell":
+      add(GEO.bell,m,1,1,1,0,-.02,0);add(GEO.us,m,.075,.075,.075,0,.11,0);
+      add(GEO.bellRim,alt,1,1,1,0,-.15,0).rotation.x=Math.PI/2;
+      add(GEO.us,MATS[e.color==="lemon"?"milk":"lemon"],.05,.05,.05,0,-.17,0);return .17;
+    case "snowman":
+      o=e.color==="milk"?MATS.rose:m;
+      add(GEO.us,MATS.milk,.17,.17,.17,0,-.1,0);add(GEO.us,MATS.milk,.125,.125,.125,0,.13,0);
+      add(GEO.scarf,o,1,1,1,0,.03,0).rotation.x=Math.PI/2;
+      [-1,1].forEach(function(sx){add(GEO.us,MATS.ink,.016,.016,.016,sx*.045,.16,.115)});
+      add(GEO.nose,MATS.peach,1,1,1,0,.13,.16).rotation.x=Math.PI/2;
+      add(GEO.us,o,.02,.02,.02,0,-.06,.162);add(GEO.us,o,.02,.02,.02,0,-.13,.168);return .25;
+    }
+    return null;
+  }
+  function makeOrnament(e){
+    var g=new T.Group(),inner=new T.Group();g.add(inner);
+    var topY=.26;
+    if(e.shape==="charm"){
+      inner.add(new T.Mesh(GEO.charm,MATS.milk));
+      var scr=new T.Mesh(GEO.screen,new T.MeshBasicMaterial({map:nameTexture(e.name,e.color)}));scr.position.set(0,.07,.092);inner.add(scr);
+      for(var i=-1;i<=1;i++){var b=new T.Mesh(GEO.btn,MATS[e.color==="milk"?"pink":e.color]);b.position.set(i*.085,-.14,.09);inner.add(b)}
+      topY=.29;
+    }else if(e.shape!=="ball"&&e.shape!=="heart"&&e.shape!=="star"){
+      topY=build(e,inner)||.26;
+    }else{
+      inner.add(new T.Mesh(GEO[e.shape],MATS[e.color]));
+      if(e.shape==="ball"){var cap=new T.Mesh(GEO.cap,silver);cap.position.y=.26;inner.add(cap);topY=.31}
+      else if(e.shape==="heart")topY=.25; else topY=.3;
+    }
+    var ring=new T.Mesh(GEO.ring,silver);ring.position.y=topY+.03;inner.add(ring);
+    g.userData.key=e.key;
+    return {g:g,inner:inner,key:e.key,sig:e.shape+e.color+e.name,target:new T.Vector3(),ang:0,s:0,delay:0,phase:Math.random()*6.28};
+  }
+  var SEQ=[0,1,0,2,1,0,3,2,0,1],items=new Map();
+  function place(o,i,n){
+    var t=TIERS[SEQ[i%SEQ.length]],f=.3+.2*((i*.618034)%1),a=i*2.39996+.6;
+    var y=t.yb+f*(t.yt-t.yb),r=t.rb+f*(t.rt-t.rb)+.36;
+    o.ang=a;o.target.set(Math.sin(a)*r,y,Math.cos(a)*r);o.g.rotation.y=a;
+    o.size=Math.max(.6,Math.min(.9,.9-(n-36)*.006));
+  }
+  function sync(list,animateNew){
+    var seen={};
+    list.forEach(function(e,i){
+      seen[e.key]=1;var o=items.get(e.key);
+      if(o&&o.sig!==e.shape+e.color+e.name){tree.remove(o.g);items.delete(e.key);o=null}
+      var fresh=!o;
+      if(fresh){o=makeOrnament(e);items.set(e.key,o);tree.add(o.g)}
+      place(o,i,list.length);
+      if(fresh){
+        if(REDUCED){o.g.position.copy(o.target);o.s=1}
+        else if(animateNew){o.g.position.copy(o.target);o.g.position.y+=3.2;o.s=.4;o.delay=0}
+        else{o.g.position.copy(o.target);o.s=0;o.delay=i*45}
+      }
+    });
+    items.forEach(function(o,k){if(!seen[k]){tree.remove(o.g);items.delete(k)}});
+  }
+
+  // snow
+  var N=110,pos=new Float32Array(N*3);
+  for(var i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*11;pos[i*3+1]=Math.random()*7;pos[i*3+2]=(Math.random()-.5)*8}
+  var sgeo=new T.BufferGeometry();sgeo.setAttribute("position",new T.BufferAttribute(pos,3));
+  var snow=new T.Points(sgeo,new T.PointsMaterial({color:0xffffff,size:.075,transparent:true,opacity:.95}));scene.add(snow);
+
+  // camera + interaction
+  var rot=.3,focusKey=null,drag=null,idle=0;
+  function resize(){
+    var box=canvas.parentNode,w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);cam.aspect=w/h;
+    var d=Math.max(10.2,8.6/cam.aspect);cam.position.set(0,3.1,d);cam.lookAt(0,2.55,0);cam.updateProjectionMatrix();
+  }
+  if(window.ResizeObserver){var ro=new ResizeObserver(resize);ro.observe(stage);if($("introTree"))ro.observe($("introTree"))}else addEventListener("resize",resize);
+  resize();
+  var ray=new T.Raycaster(),v2=new T.Vector2();
+  function pick(ev){
+    var r=canvas.getBoundingClientRect();
+    v2.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(v2,cam);
+    var groups=[];items.forEach(function(o){groups.push(o.g)});
+    var hit=ray.intersectObjects(groups,true)[0];if(!hit)return null;
+    var n=hit.object;while(n&&!n.userData.key)n=n.parent;return n?n.userData.key:null;
+  }
+  canvas.addEventListener("pointerdown",function(ev){drag={x:ev.clientX,y:ev.clientY,rot:rot,moved:false}});
+  addEventListener("pointermove",function(ev){
+    if(!drag)return;var dx=ev.clientX-drag.x;
+    if(Math.abs(dx)>6)drag.moved=true;
+    if(drag.moved){rot=drag.rot+dx*.011;focusKey=null;idle=0}
+  });
+  addEventListener("pointerup",function(ev){
+    if(!drag)return;var d=drag;drag=null;
+    if(!d.moved&&Math.abs(ev.clientY-d.y)<8&&ev.target===canvas){var k=pick(ev);if(k)select(k,false);else closeCard()}
+  });
+  addEventListener("pointercancel",function(){drag=null});
+
+  var last=performance.now();
+  function frame(now){
+    var dt=Math.min(50,now-last);last=now;
+    var f=focusKey&&items.get(focusKey);
+    if(f&&!drag){var want=-f.ang,diff=Math.atan2(Math.sin(want-rot),Math.cos(want-rot));rot+=diff*Math.min(1,dt*.006)}
+    else if(!drag&&!REDUCED){idle+=dt;if(idle>600)rot+=dt*.00022}
+    tree.rotation.y=rot;
+    decor.forEach(function(d,i){var on=level>i;
+      if(REDUCED)d.s=on?1:0;else d.s+=((on?1:0)-d.s)*Math.min(1,dt*.005);
+      d.g.visible=d.s>.01;d.g.scale.setScalar(Math.max(.001,d.s))});
+    flash=Math.max(0,flash-dt*.0007);
+    bulbMats.forEach(function(m,i){var tw=REDUCED?1:.8+.2*Math.sin(now*.0045+i*1.7);
+      if(level>=8)tmpCol.setHSL((now*.00012+i*.25)%1,.95,.64);else tmpCol.copy(bulbBase[i]);
+      m.color.copy(tmpCol).multiplyScalar(Math.max(tw,flash))});
+    var night=level>=5,kk=Math.min(1,dt*.003);
+    hemi.intensity+=((night?.5:.9)-hemi.intensity)*kk;sun.intensity+=((night?.35:.55)-sun.intensity)*kk;
+    glow.intensity+=((night?1.1:.35)+flash-glow.intensity)*kk;
+    top.material.emissiveIntensity=level>=2?.85+(REDUCED?0:.25*Math.sin(now*.003))+flash:.35;
+    starGlow.scale.setScalar(2.2+(REDUCED?0:.35*Math.sin(now*.003))+flash*1.5);
+    if(!REDUCED){ring1.rotation.y=now*.0005;ring2.rotation.y=-now*.0007}
+    if(cLife>0){cLife-=dt;var ds=dt*.001;
+      for(var ci=0;ci<CN;ci++){cv[ci*3+1]-=5.5*ds;cp[ci*3]+=cv[ci*3]*ds;cp[ci*3+1]+=cv[ci*3+1]*ds;cp[ci*3+2]+=cv[ci*3+2]*ds}
+      cgeo.attributes.position.needsUpdate=true;confetti.material.opacity=Math.min(1,cLife/700);if(cLife<=0)confetti.visible=false}
+    if(!REDUCED){top.rotation.y=now*.001;
+      for(var i=0;i<N;i++){pos[i*3+1]-=dt*.00055*(1+(i%5)*.25);pos[i*3]+=Math.sin(now*.0006+i)*.0012;if(pos[i*3+1]<-.1)pos[i*3+1]=7}
+      sgeo.attributes.position.needsUpdate=true}
+    items.forEach(function(o){
+      if(o.delay>0){o.delay-=dt;return}
+      var k=Math.min(1,dt*.009);
+      o.g.position.lerp(o.target,k);
+      var goal=o.size*(o.key===focusKey?1.45:1);
+      o.s+=(goal-o.s)*Math.min(1,dt*.012);
+      o.g.scale.setScalar(o.s);
+      if(!REDUCED){o.inner.rotation.z=Math.sin(now*.0016+o.phase)*.09;
+        o.inner.rotation.y=o.key===focusKey?Math.sin(now*.004)*.35:0}
+    });
+    renderer.render(scene,cam);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return {sync:sync,focus:function(k){focusKey=k;idle=0},setLevel:setLevel,resize:resize,setDesign:setDesign,drop:function(k){var o=items.get(k);if(o&&!REDUCED){o.g.position.copy(o.target);o.g.position.y+=3.2;o.s=.4;o.delay=500}}};
+}
+
+$("peek").addEventListener("click",function(){endIntro()});
+/* ---------- write-again sheet + the decorating moment ---------- */
+function sheet(open){$("sheet").hidden=!open;document.documentElement.style.overflow=open?"hidden":"";if(open)note("ひとり20個まで飾れます。名前とメッセージは、このページを開ける全員に見えます。")}
+$("again").addEventListener("click",function(){sheet(true)});
+$("sheetClose").addEventListener("click",function(){sheet(false)});
+$("sheet").addEventListener("click",function(ev){if(ev.target===$("sheet"))sheet(false)});
+function ceremony(key){
+  endIntro();sheet(false);closeCard();
+  $("stage").scrollIntoView({block:"start",behavior:"auto"});
+  var t=window.__tree;
+  if(!t||REDUCED){lit=true;refresh();select(key,false);return}
+  ceremonyOn=true;$("stage").classList.add("night");
+  t.setLevel(0,false);t.focus(key);t.drop(key);            // lights out, the ornament falls in
+  setTimeout(function(){lit=true;ceremonyOn=false;t.setLevel(8,true);refresh()},1700);   // it lands: the tree lights up
+  setTimeout(function(){select(key,false)},3600);
+}
+
+/* ---------- opening ---------- */
+var CAPS=["","キラキラ輝くツリーを、\nみんなでつくろう","メッセージを書くと、飾りになるよ","3個集まるたびにライトアップ！","みんなでかざりつけよう"],DUR=[2300,3000,2800,2600];
+var demo=[];
+(function(){var ck=Object.keys(COLORS);for(var i=0;i<18;i++)demo.push({key:"demo"+i,name:"HBD",text:"",shape:PICK[(i*5+1)%PICK.length],color:ck[(i*4)%ck.length],at:i})})();
+function introStep(n){
+  var el=$("intro");if(!el)return;
+  if(n===3)n=4;
+  clearTimeout(introTimer);el.dataset.step=n;
+  var cap=$("introCap");cap.textContent=CAPS[n];cap.classList.remove("in");void cap.offsetWidth;cap.classList.add("in");
+  var t=window.__tree;
+  if(t){
+    if(n===1){t.resize();t.sync(demo,false);t.setLevel(8,false)}
+    if(n===2){demo.push({key:"demoNew",name:"HBD",text:"",shape:"heart",color:"rose",at:99});t.sync(demo,true);t.focus("demoNew")}
+    if(n===4)t.focus(null);
+  }
+  if(n<4)introTimer=setTimeout(function(){introStep(n+1)},DUR[n]);
+  else{el.appendChild($("formBox"));if(t)t.resize()}
+}
+function endIntro(){
+  var el=$("intro");if(!el)return;
+  clearTimeout(introTimer);
+  $("stage").insertBefore($("gl"),$("stage").firstChild);
+  $("sheetIn").appendChild($("formBox"));
+  el.remove();document.documentElement.style.overflow="";
+  introOn=false;introDone=true;
+  window.scrollTo(0,0);
+  if(window.__tree){window.__tree.focus(null);window.__tree.resize()}
+  refresh();
+}
+function beginIntro(){
+  introOn=true;document.documentElement.style.overflow="hidden";
+  $("introTree").appendChild($("gl"));
+  $("introSkip").addEventListener("click",function(){introStep(4)});
+  $("intro").addEventListener("click",function(ev){
+    if(ev.target.closest("button")||ev.target.closest("#formBox")||ev.target.id==="gl")return;
+    var n=+$("intro").dataset.step;if(n<4)introStep(n+1);
+  });
+  if(REDUCED){introStep(1);introStep(4)}else introStep(0);
+}
+var introDone=false;
+
+/* ---------- boot ---------- */
+function start(saved){
+  if(saved&&saved.name)$("fName").value=saved.name;
+  if(saved&&saved.text){$("fText").value=saved.text;$("left").textContent=saved.text.length+" / "+MAX_TEXT}
+  if(saved&&saved.introDone){introDone=true;$("intro").remove();$("sheetIn").appendChild($("formBox"))}else{introOn=true;$("introTree").appendChild($("gl"))}
+  window.__tree=buildTree();
+  if(!introDone)beginIntro();
+  if(!window.__tree)document.querySelector(".hint").textContent="3D表示を使えない環境です";
+  refresh();
+  connect();
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return {name:$("fName").value,text:$("fText").value,introDone:introDone}});
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
